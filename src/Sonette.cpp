@@ -1,27 +1,18 @@
-#include "../lib/Sonnette.h"
+#include "Sonnette.h"
 
 const int chanson[] = {
-  G4, C5, E5, G5,
-  E5, C5, G4,
-  C5, D5, E5,
-  F5, E5, D5, C5,
-
-  G4, C5, E5, G5,
-  E5, C5, G4,
-  C5, D5, E5,
-  D5, C5
+  G4,A4,B4,
+  A4,0,B4,
+  G4,0,D4,
+  G4
 };
 
 const int  duree[] = {
-  250, 250, 250, 500,
-  250, 250, 500,
-  250, 250, 500,
-  250, 250, 250, 500,
+  160,160,160,
+  120,100,200,
+  120,100,200,
+  260
 
-  250, 250, 250, 500,
-  250, 250, 500,
-  250, 250, 500,
-  250, 1000
 };
 
 void allumerLed(int pin){
@@ -44,7 +35,7 @@ bool detecterRobot(){
 // Fonction permettant de chanter une chanson
 void chanter(){
     int i = 0;
-    while(detecterRobot() && i < 26){
+    while(detecterRobot() && i < 10){
         tone(BUZZER_PIN, chanson[i], duree[i]);
         delay(duree[i] * 1.3);
         i++;

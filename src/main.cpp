@@ -1,6 +1,6 @@
 // Librairies
 #include <Arduino.h>
-#include "..\lib\Sonnette.h"
+#include "Sonnette.h"
 
 /*
   ID-12.ino
